@@ -4,6 +4,8 @@
 
 First major release: a lot changed at once, some of it breaking for existing setups.
 
+- Merge requests show code checks and container vulnerability reports before changes are merged and publish scan metrics for dashboards.
+
 - Breaking: the default image is `eacer/certifire:latest` (Compose `IMAGE` default, README, `dockerdesc.md`); pin a
   release with `IMAGE=eacer/certifire:vX.Y` / `vX.Y.Z`.
 - Breaking: `.env.example` leaves `POSTGRES_PASSWORD` empty and marks it required; set it in `.env` before the first

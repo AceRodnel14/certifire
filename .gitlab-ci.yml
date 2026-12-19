@@ -1,9 +1,17 @@
+spec:
+  inputs:
+    pipeline:
+      description: Select the normal app pipeline or a lint-only baseline on main.
+      default: app
+      options: [app, code_quality_baseline]
+---
 # Branches and MRs: lint + tests. Default branch and release tags (latest, vX.Y, vX.Y.Z):
 # test build + smoke run, multi-arch image to Docker Hub, GitHub sync.
 include:
   - project: '$CI_PROJECT_NAMESPACE/gitlab-actions'
-    file: 'templates/app.yml'
+    file: 'templates/$[[ inputs.pipeline ]].yml'
 
 variables:
   # go:embed needs web/dist; Go lint/tests run without the Vite build
   GO_PREPARE: mkdir -p web/dist && touch web/dist/.keep
+  CODE_QUALITY_ESLINT_DIR: web
